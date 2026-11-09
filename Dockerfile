@@ -1,11 +1,13 @@
-FROM python:3.10-slim-bullseye
-ENV PYTHONUNBIFFERED=1
-RUN apt update && apt upgrade -y && apt install -y build-essential pkg-config libhdf5-serial-dev libpq-dev
-
-COPY requirements.txt /tmp
-RUN pip3 install -r  /tmp/requirements.txt && rm /tmp/requirements.txt
-
+FROM python:3.13
 WORKDIR /app
-COPY app.py entrypoint.sh /app/
+
+COPY requirements.txt ./
+RUN pip3 install --no-cache-dir -r  requirements.txt 
+
+COPY app.py entrypoint.sh simulator.py /app/
+EXPOSE 8080
+
+RUN useradd app
+USER app
 
 ENTRYPOINT ["sh", "/app/entrypoint.sh"]
