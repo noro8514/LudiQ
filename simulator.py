@@ -27,6 +27,8 @@ def simulate_circuit(num_qubits, operations):
             circuit.ry(params[0], qubits[0])
         elif gate == 'rz':
             circuit.rz(params[0], qubits[0])
+        elif gate == 'ccx':
+            circuit.ccx(qubits[0], qubits[1], qubits[2])
         else:
             raise ValueError(f"Unsupported gate: {gate}")
 
